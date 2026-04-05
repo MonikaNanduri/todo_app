@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI To-Do App</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff6ec4, #7873f5, #4facfe, #43e97b);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            padding: 30px;
+            width: 400px;
+        }
+
+        .title {
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .btn-add {
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            border: none;
+            color: white;
+            border-radius: 12px;
+        }
+
+        .btn-add:hover {
+            opacity: 0.9;
+        }
+
+        .task-item {
+            background: rgba(255,255,255,0.8);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .task-item:hover {
+            transform: scale(1.03);
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+    </style>
+</head>
+
+<body class="d-flex justify-content-center align-items-center">
+
+    <div class="glass-card text-center">
+
+        <h3 class="title mb-3">✨ AI To-Do App</h3>
+        <p class="text-light">Organize your day smartly</p>
+
+        <!-- Input -->
+        <form method="POST" action="/add">
+            <div class="input-group mb-3">
+               <input type="text" name="task" class="form-control" placeholder="Enter task...">
+                <button class="btn btn-add">Add</button>
+            </div>
+        </form>
+
+        <!-- Tasks -->
+        <ul class="list-group">
+
+    {% for task in tasks %}
+    <li class="list-group-item d-flex justify-content-between task-item">
+        {{ task }}
+        <a href="/delete/{{ loop.index0 }}" class="btn btn-danger btn-sm">Delete</a>
+    </li>
+    {% endfor %}
+
+</ul>
+
+    </div>
+
+</body>
+</html>
